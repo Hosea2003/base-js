@@ -8,5 +8,26 @@
 <body>
     <h1>Setup project</h1>
     <h2>modif here</h2>
+    <button data-action="number" data-value="1">1</button>
+    <button data-action="number" data-value="2">2</button>
+    <button data-action="number" data-value="3">3</button>
+
+    <div id="value"></div>
 </body>
+
+<script>
+    const buttons = document.querySelectorAll('[data-action="number"]')
+    const valueHeading = document.querySelector("#value")
+
+    for(let button of buttons){
+        const value = button.getAttribute("data-value")
+
+        button.addEventListener("click", ()=>{
+            console.log(value)
+
+            valueHeading.innerHTML += `<h1>${value}</h1>`
+        })
+    }
+</script>
+
 </html>
